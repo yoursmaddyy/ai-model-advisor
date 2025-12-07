@@ -1,0 +1,1811 @@
+[
+  {
+    "id": 1,
+    "name": "class_tabular_interpretable_small",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_high and (DatasetSize_tiny or DatasetSize_small)",
+    "consequent": "Recommend_DecisionTree_CART",
+    "description": "For small tabular data requiring clear explanations, a single CART Decision Tree offers the best visual interpretability.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 2,
+    "name": "class_tabular_accurate_small",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_low and (DatasetSize_tiny or DatasetSize_small)",
+    "consequent": "Recommend_RandomForest",
+    "description": "For small tabular data where accuracy matters more than transparency, Random Forests provide robust performance without tuning.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 3,
+    "name": "class_tabular_accurate_medium",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_low and (DatasetSize_medium or DatasetSize_large)",
+    "consequent": "Recommend_XGBoost",
+    "description": "XGBoost remains the industry standard for high-performance classification on medium to large tabular datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 4,
+    "name": "class_tabular_interpretable_medium",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_high and (DatasetSize_medium or DatasetSize_large)",
+    "consequent": "Recommend_ExplainableBoosting(EBM)",
+    "description": "For larger datasets requiring interpretability, Explainable Boosting Machines (EBM) offer accuracy comparable to black-box models.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 5,
+    "name": "class_tabular_noisy",
+    "antecedent": "Task_classification and FeatureType_tabular and NoisyLabels_yes",
+    "consequent": "Recommend_RandomForest",
+    "description": "Random Forests handle noisy labels and outliers better than boosting via bagging and feature randomness.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 6,
+    "name": "class_tabular_low_compute",
+    "antecedent": "Task_classification and FeatureType_tabular and ComputeBudget_low",
+    "consequent": "Recommend_LogisticRegression",
+    "description": "Strict compute constraints require O(n) complexity algorithms; Logistic Regression is the most efficient baseline.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 7,
+    "name": "class_tabular_high_compute_large",
+    "antecedent": "Task_classification and FeatureType_tabular and ComputeBudget_high and DatasetSize_large",
+    "consequent": "Recommend_Ensemble_Stacking",
+    "description": "With high compute and large tabular data, Stacking Ensembles (combining GBDTs and NN) yield the highest marginal gains.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 8,
+    "name": "reg_tabular_interpretable",
+    "antecedent": "Task_regression and FeatureType_tabular and NeedInterpretability_high",
+    "consequent": "Recommend_LinearRegression_Lasso",
+    "description": "Lasso Regression provides exact feature importance weights and performs feature selection by zeroing out coefficients.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 9,
+    "name": "reg_tabular_accurate",
+    "antecedent": "Task_regression and FeatureType_tabular and NeedInterpretability_low",
+    "consequent": "Recommend_XGBoostRegressor",
+    "description": "Gradient boosting regressors usually outperform linear models on complex manifolds.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 10,
+    "name": "reg_tabular_noisy",
+    "antecedent": "Task_regression and FeatureType_tabular and NoisyLabels_yes",
+    "consequent": "Recommend_HuberRegressor",
+    "description": "Huber Regressor applies a linear loss to outliers and squared loss to inliers, robustifying the fit.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 11,
+    "name": "image_tiny_classification",
+    "antecedent": "Task_classification and FeatureType_image and DatasetSize_tiny",
+    "consequent": "Recommend_TransferLearning_ResNet18_Fixed",
+    "description": "Tiny image datasets require heavy transfer learning with frozen weights to prevent overfitting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 12,
+    "name": "image_small_medium_classification",
+    "antecedent": "Task_classification and FeatureType_image and (DatasetSize_small or DatasetSize_medium)",
+    "consequent": "Recommend_TransferLearning_EfficientNet",
+    "description": "Fine-tuning EfficientNet is the most parameter-efficient strategy for small-to-medium image datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 13,
+    "name": "image_large_high_compute",
+    "antecedent": "Task_classification and FeatureType_image and DatasetSize_large and ComputeBudget_high",
+    "consequent": "Recommend_VisionTransformer(ViT)",
+    "description": "Large image data with high compute allows for Vision Transformers (ViT) which scale better than CNNs.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 14,
+    "name": "image_low_compute",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_low",
+    "consequent": "Recommend_MobileNetV3",
+    "description": "MobileNetV3 is specifically designed for low-latency inference on CPU or mobile targets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 15,
+    "name": "image_noisy_labels",
+    "antecedent": "Task_classification and FeatureType_image and NoisyLabels_yes",
+    "consequent": "Recommend_CleanLab_Wrapper",
+    "description": "Use a CleanLab wrapper to identify and prune incorrect labels before training the final model.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 16,
+    "name": "text_tiny_classification",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_tiny",
+    "consequent": "Recommend_NaiveBayes",
+    "description": "With very little text data, deep learning fails; Naive Bayes is the probabilistic standard.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 17,
+    "name": "text_medium_classification",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_medium and ComputeBudget_medium",
+    "consequent": "Recommend_DistilBERT",
+    "description": "Medium text datasets work well with lightweight transformers like DistilBERT.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 18,
+    "name": "text_large_high_compute",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large and ComputeBudget_high",
+    "consequent": "Recommend_RoBERTa",
+    "description": "RoBERTa optimizes BERT pretraining and generally offers superior performance on large datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 19,
+    "name": "text_interpretable",
+    "antecedent": "Task_classification and FeatureType_text and NeedInterpretability_high",
+    "consequent": "Recommend_LogisticRegression_BagOfWords",
+    "description": "Bag-of-Words Linear Models allow direct inspection of which words contribute positively/negatively.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 20,
+    "name": "text_low_compute_inference",
+    "antecedent": "Task_classification and FeatureType_text and ComputeBudget_low",
+    "consequent": "Recommend_FastText",
+    "description": "FastText is extremely efficient for text classification on low-power hardware.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 21,
+    "name": "timeseries_univariate_small",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_small",
+    "consequent": "Recommend_ARIMA",
+    "description": "For short, single-variable time series, classical ARIMA often beats complex ML approaches.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 22,
+    "name": "timeseries_multivariate_large",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_large",
+    "consequent": "Recommend_TemporalFusionTransformer",
+    "description": "Large, complex history data requires deep learning; TFTs handle multiple horizons and variables best.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 23,
+    "name": "timeseries_interpretable",
+    "antecedent": "Task_regression and FeatureType_time_series and NeedInterpretability_high",
+    "consequent": "Recommend_Prophet",
+    "description": "Facebook Prophet decomposes time series into understandable trend and seasonality components.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 24,
+    "name": "cluster_tabular_small",
+    "antecedent": "Task_clustering and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_KMeans",
+    "description": "Standard K-Means is the most reliable default for small, clear clustering tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 25,
+    "name": "cluster_tabular_noisy_shape",
+    "antecedent": "Task_clustering and FeatureType_tabular and NoisyLabels_yes",
+    "consequent": "Recommend_HDBSCAN",
+    "description": "HDBSCAN handles noise points and arbitrary shapes better than K-Means and is more robust than DBSCAN.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 26,
+    "name": "cluster_large_data",
+    "antecedent": "Task_clustering and (DatasetSize_large or DatasetSize_medium)",
+    "consequent": "Recommend_MiniBatchKMeans",
+    "description": "For large datasets, standard clustering is too slow; use MiniBatch K-Means for speed.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 27,
+    "name": "anomaly_tabular_unsupervised",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_IsolationForest",
+    "description": "Isolation Forest is the gold standard for unsupervised outlier detection in tabular data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 28,
+    "name": "anomaly_high_dim",
+    "antecedent": "Task_anomaly and (FeatureType_image or FeatureType_text or DatasetSize_large)",
+    "consequent": "Recommend_Autoencoder_ReconstructionLoss",
+    "description": "For complex/high-dimensional data, train an Autoencoder and flag items with high reconstruction error.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 29,
+    "name": "class_imbalanced_general",
+    "antecedent": "Task_classification and NoisyLabels_yes",
+    "consequent": "Recommend_BalancedRandomForest",
+    "description": "Balanced Random Forests undersample the majority class in each bootstrap, handling imbalance robustly.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 30,
+    "name": "general_low_budget_fallback",
+    "antecedent": "ComputeBudget_low",
+    "consequent": "Recommend_LightGBM",
+    "description": "General Fallback: LightGBM offers the best balance of low memory usage and high accuracy.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 31,
+    "name": "general_high_interpretability_fallback",
+    "antecedent": "NeedInterpretability_high",
+    "consequent": "Recommend_DecisionTree",
+    "description": "General Fallback: If explanation is critical, ensure model boundaries are explicit using a single Decision Tree.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 32,
+    "name": "class_tabular_medium_no_noise",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_medium and NoisyLabels_no",
+    "consequent": "Recommend_XGBoost",
+    "description": "Clean medium-sized tabular data is the ideal use case for XGBoost.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 33,
+    "name": "class_tabular_tiny_high_compute",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_tiny and ComputeBudget_high",
+    "consequent": "Recommend_GaussianProcess",
+    "description": "Small data + High Compute allows for Gaussian Processes which provide excellent probabilistic outputs.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 34,
+    "name": "image_regression",
+    "antecedent": "Task_regression and FeatureType_image",
+    "consequent": "Recommend_ResNet_RegressionHead",
+    "description": "For predicting values from images, use a standard ResNet backbone with a linear regression head.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 35,
+    "name": "text_regression",
+    "antecedent": "Task_regression and FeatureType_text",
+    "consequent": "Recommend_BERT_for_SequenceRegression",
+    "description": "Predicting scores from text works best by adding a regression head to a pre-trained BERT model.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 36,
+    "name": "cluster_high_dimensional_text",
+    "antecedent": "Task_clustering and FeatureType_text and DatasetSize_large",
+    "consequent": "Recommend_KMeans_on_Embeddings",
+    "description": "Embed text using a transformer, then apply standard K-Means on the vectors.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 37,
+    "name": "cluster_image_features",
+    "antecedent": "Task_clustering and FeatureType_image",
+    "consequent": "Recommend_KMeans_on_ResNet_Features",
+    "description": "Don't cluster raw pixels. Extract features via ResNet, then cluster the vectors.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 38,
+    "name": "class_tabular_large_interpretability_low",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_large and NeedInterpretability_low",
+    "consequent": "Recommend_LightGBM_GPU",
+    "description": "Large scale tabular tasks benefit from GPU-accelerated boosting implementations.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 39,
+    "name": "class_tabular_large_interpretability_high",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_large and NeedInterpretability_high",
+    "consequent": "Recommend_GeneralizedAdditiveModels(GAM)",
+    "description": "GAMs scale well and maintain additivity for high interpretability on large data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 40,
+    "name": "anomaly_timeseries_univariate",
+    "antecedent": "Task_anomaly and FeatureType_time_series and DatasetSize_small",
+    "consequent": "Recommend_SeasonalESD",
+    "description": "Seasonal ESD is effective for finding statistical deviations in univariate time series.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 41,
+    "name": "anomaly_timeseries_complex",
+    "antecedent": "Task_anomaly and FeatureType_time_series and (DatasetSize_medium or DatasetSize_large)",
+    "consequent": "Recommend_LSTM_Autoencoder",
+    "description": "Complex time series anomalies require learning the temporal sequence via LSTM Autoencoders.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 42,
+    "name": "reg_tabular_tiny_simple",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_tiny and NeedInterpretability_high",
+    "consequent": "Recommend_SimpleLinearRegression",
+    "description": "Occam's Razor: For tiny regression tasks, start with standard OLS Linear Regression.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 43,
+    "name": "reg_tabular_complex_interaction",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_large and ComputeBudget_high",
+    "consequent": "Recommend_DeepNeuralNet_Regressor",
+    "description": "Large data and high compute suggest Deep Regressors to capture complex feature interactions.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 44,
+    "name": "class_text_noisy",
+    "antecedent": "Task_classification and FeatureType_text and NoisyLabels_yes",
+    "consequent": "Recommend_FastText_Quantized",
+    "description": "FastText is generally robust to noisy text n-grams and trains very quickly.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 45,
+    "name": "class_image_medical",
+    "antecedent": "Task_classification and FeatureType_image and NeedInterpretability_high",
+    "consequent": "Recommend_GradCAM_on_CNN",
+    "description": "If you need interpretable image classification (e.g., medical), use CNNs with GradCAM visualization.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 46,
+    "name": "class_tabular_cat_features",
+    "antecedent": "Task_classification and FeatureType_tabular",
+    "consequent": "Recommend_CatBoost",
+    "description": "If your tabular data has many categorical variables, CatBoost is the superior default choice.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 47,
+    "name": "reg_timeseries_fast",
+    "antecedent": "Task_regression and FeatureType_time_series and ComputeBudget_low",
+    "consequent": "Recommend_HoltWinters",
+    "description": "Exponential Smoothing (Holt-Winters) is extremely fast for time series forecasting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 48,
+    "name": "general_noise_handling",
+    "antecedent": "NoisyLabels_yes and ComputeBudget_high",
+    "consequent": "Recommend_Ensemble_Bagging",
+    "description": "Bagging (Bootstrap Aggregating) is a strong generic strategy for reducing variance from noise.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 49,
+    "name": "cluster_large_high_dim",
+    "antecedent": "Task_clustering and DatasetSize_large and ComputeBudget_medium",
+    "consequent": "Recommend_SpecteralClustering_Nystrom",
+    "description": "Spectral Clustering captures complex structures but requires Nystrom approximation for large data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 50,
+    "name": "general_auto_ml",
+    "antecedent": "ComputeBudget_high and NoisyLabels_no",
+    "consequent": "Recommend_AutoML_H2O",
+    "description": "With clean data and high budget, running an AutoML search (like H2O) is often the optimal strategy.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 51,
+    "name": "class_tabular_very_sparse",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_large",
+    "consequent": "Recommend_FactorizationMachines",
+    "description": "For very sparse tabular data (like click logs), Factorization Machines excel at capturing interactions.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 52,
+    "name": "class_tabular_tiny_robust",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_tiny and NoisyLabels_yes",
+    "consequent": "Recommend_RidgeClassifier",
+    "description": "Ridge Classifier (L2 penalty) handles noise well on tiny datasets preventing overfitting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 53,
+    "name": "reg_tabular_tiny_robust",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_tiny and NoisyLabels_yes",
+    "consequent": "Recommend_ElasticNet",
+    "description": "ElasticNet combines Lasso and Ridge, offering stability on small, noisy regression data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 54,
+    "name": "class_image_mobile_deploy",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_low",
+    "consequent": "Recommend_MobileNetV2_Quantized",
+    "description": "For deployment on edge devices, use quantized MobileNet.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 55,
+    "name": "class_text_embedding_cluster",
+    "antecedent": "Task_clustering and FeatureType_text",
+    "consequent": "Recommend_SentenceBERT_with_KMeans",
+    "description": "Use SentenceBERT to get dense vector representations, then apply K-Means.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 56,
+    "name": "reg_timeseries_prophet_robust",
+    "antecedent": "Task_regression and FeatureType_time_series and NoisyLabels_yes",
+    "consequent": "Recommend_Prophet_Robust",
+    "description": "Prophet handles missing data and outliers automatically in time series forecasting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 57,
+    "name": "anomaly_isolation_forest_default",
+    "antecedent": "Task_anomaly",
+    "consequent": "Recommend_IsolationForest",
+    "description": "Isolation Forest is the most robust general-purpose anomaly detection algorithm.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 58,
+    "name": "class_tabular_knn_small",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_small and ComputeBudget_high",
+    "consequent": "Recommend_KNN",
+    "description": "KNN is effective for small datasets if inference speed is not a priority.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 59,
+    "name": "class_tabular_lda",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_high and DatasetSize_medium",
+    "consequent": "Recommend_LDA",
+    "description": "Linear Discriminant Analysis (LDA) offers interpretability and works well if classes are Gaussian.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 60,
+    "name": "reg_tabular_svm",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_SVR",
+    "description": "Support Vector Regression (SVR) is powerful for small datasets with non-linear relationships.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 61,
+    "name": "class_image_simclr",
+    "antecedent": "Task_classification and FeatureType_image and DatasetSize_small and NoisyLabels_yes",
+    "consequent": "Recommend_SimCLR_Pretraining",
+    "description": "Self-supervised learning (SimCLR) helps learn features even with limited/noisy labels.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 62,
+    "name": "text_zero_shot",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_tiny and ComputeBudget_high",
+    "consequent": "Recommend_ZeroShot_BART",
+    "description": "If data is tiny/non-existent, use Zero-Shot classification using BART.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 63,
+    "name": "cluster_optics",
+    "antecedent": "Task_clustering and FeatureType_tabular and NoisyLabels_yes",
+    "consequent": "Recommend_OPTICS",
+    "description": "OPTICS generalizes DBSCAN for varying density clusters.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 64,
+    "name": "cluster_gmm",
+    "antecedent": "Task_clustering and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_GaussianMixture",
+    "description": "GMMs are soft-clustering probabilistic models, good for small data overlapping clusters.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 65,
+    "name": "reg_xgboost_dominant",
+    "antecedent": "Task_regression and DatasetSize_large",
+    "consequent": "Recommend_XGBoostRegressor",
+    "description": "XGBoost is generally the first model to try for large regression tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 66,
+    "name": "anomaly_pca",
+    "antecedent": "Task_anomaly and FeatureType_tabular and NeedInterpretability_high",
+    "consequent": "Recommend_PCA_Reconstruction",
+    "description": "PCA anomaly detection is more interpretable (linear) than Autoencoders.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 67,
+    "name": "timeseries_deepar",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_large and NoisyLabels_yes",
+    "consequent": "Recommend_DeepAR",
+    "description": "Probabilistic forecasting (DeepAR) is superior for noisy, large-scale time series.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 68,
+    "name": "class_text_lstm_attn",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_medium",
+    "consequent": "Recommend_BiLSTM_Attention",
+    "description": "BiLSTM with Attention is a strong baseline before jumping to full Transformers.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 69,
+    "name": "class_tabular_naive_bayes_continuous",
+    "antecedent": "Task_classification and FeatureType_tabular and ComputeBudget_low",
+    "consequent": "Recommend_GaussianNB",
+    "description": "Gaussian Naive Bayes is incredibly fast for continuous features.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 70,
+    "name": "reg_tabular_polynomial",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small and NeedInterpretability_high",
+    "consequent": "Recommend_PolynomialFeatures+LinearRegression",
+    "description": "For non-linear interpretable regression on small data, use Polynomial Regression.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 71,
+    "name": "class_image_svm_linear",
+    "antecedent": "Task_classification and FeatureType_image and DatasetSize_tiny",
+    "consequent": "Recommend_LinearSVM",
+    "description": "On tiny image data with extracted features, Linear SVM prevents overfitting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 72,
+    "name": "class_tabular_gradient_boosting",
+    "antecedent": "Task_classification and FeatureType_tabular",
+    "consequent": "Recommend_GradientBoostingClassifier",
+    "description": "Sklearn's GradientBoosting is a solid default for small/medium tabular tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 73,
+    "name": "cluster_affinity_propagation",
+    "antecedent": "Task_clustering and DatasetSize_tiny",
+    "consequent": "Recommend_AffinityPropagation",
+    "description": "Affinity Propagation automatically determines cluster count but is computationally expensive (only for tiny data).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 74,
+    "name": "anomaly_local_outlier_factor",
+    "antecedent": "Task_anomaly and DatasetSize_small",
+    "consequent": "Recommend_LocalOutlierFactor",
+    "description": "LOF detects anomalies based on local density deviations, good for small datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 75,
+    "name": "timeseries_nbeats",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_large",
+    "consequent": "Recommend_NBEATS",
+    "description": "N-BEATS offers interpretable deep learning for time series forecasting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 76,
+    "name": "text_topic_modeling",
+    "antecedent": "Task_clustering and FeatureType_text",
+    "consequent": "Recommend_BERTopic",
+    "description": "For clustering text documents, BERTopic is the modern standard over LDA.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 77,
+    "name": "class_tabular_adaboost",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_AdaBoost",
+    "description": "AdaBoost is a simple, effective ensemble method for small tabular datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 78,
+    "name": "class_tabular_extra_trees",
+    "antecedent": "Task_classification and FeatureType_tabular and NoisyLabels_yes",
+    "consequent": "Recommend_ExtraTrees",
+    "description": "ExtraTrees (Extremely Randomized Trees) generally has lower variance than Random Forest, handling noise well.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 79,
+    "name": "class_image_shufflenet",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_low",
+    "consequent": "Recommend_ShuffleNet",
+    "description": "ShuffleNet is highly efficient for image classification on mobile devices.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 80,
+    "name": "class_text_huggingface",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large",
+    "consequent": "Recommend_HuggingFace_AutoModel",
+    "description": "Use the HuggingFace ecosystem to find a pre-trained model for your specific language/domain.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 81,
+    "name": "reg_decision_tree",
+    "antecedent": "Task_regression and FeatureType_tabular and NeedInterpretability_high",
+    "consequent": "Recommend_DecisionTreeRegressor",
+    "description": "Single Decision Trees offer simple IF-THEN rules for regression.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 82,
+    "name": "anomaly_elliptic_envelope",
+    "antecedent": "Task_anomaly and FeatureType_tabular and NeedInterpretability_high",
+    "consequent": "Recommend_EllipticEnvelope",
+    "description": "Elliptic Envelope assumes Gaussian distribution and finds outliers simply.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 83,
+    "name": "cluster_spectral",
+    "antecedent": "Task_clustering and DatasetSize_small",
+    "consequent": "Recommend_SpectralClustering",
+    "description": "Spectral Clustering works well on small datasets with complex, non-convex shapes.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 84,
+    "name": "timeseries_sarima",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_small",
+    "consequent": "Recommend_SARIMA",
+    "description": "SARIMA extends ARIMA to handle Seasonality in time series.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 85,
+    "name": "timeseries_tcn",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_large",
+    "consequent": "Recommend_TCN(TemporalConvNet)",
+    "description": "TCNs often outperform RNNs/LSTMs on long sequences with parallel training.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 86,
+    "name": "class_image_inception",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_medium",
+    "consequent": "Recommend_InceptionV3",
+    "description": "InceptionV3 provides a good balance of accuracy and compute for medium budgets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 87,
+    "name": "reg_knn",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_KNN_Regressor",
+    "description": "KNN Regression is simple and non-parametric, good for small data with local patterns.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 88,
+    "name": "class_text_logreg",
+    "antecedent": "Task_classification and FeatureType_text and NeedInterpretability_high",
+    "consequent": "Recommend_LogisticRegression",
+    "description": "Logistic Regression on text features allows inspection of positive/negative word weights.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 89,
+    "name": "class_tabular_perceptron",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_large and ComputeBudget_low",
+    "consequent": "Recommend_SGDClassifier",
+    "description": "SGDClassifier (Linear SVM/LogReg trained via SGD) scales to massive data with low memory.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 90,
+    "name": "cluster_meanshift",
+    "antecedent": "Task_clustering and DatasetSize_tiny",
+    "consequent": "Recommend_MeanShift",
+    "description": "MeanShift does not require specifying the number of clusters but is slow.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 91,
+    "name": "reg_bayesian_ridge",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_BayesianRidge",
+    "description": "Bayesian Ridge includes regularization and provides uncertainty estimates.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 92,
+    "name": "class_imbalanced_ensemble",
+    "antecedent": "Task_classification and NoisyLabels_yes",
+    "consequent": "Recommend_EasyEnsemble",
+    "description": "EasyEnsemble is a boosting technique specifically designed for imbalanced datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 93,
+    "name": "class_text_cnn",
+    "antecedent": "Task_classification and FeatureType_text and ComputeBudget_medium",
+    "consequent": "Recommend_TextCNN",
+    "description": "1D-CNNs (TextCNN) are faster than RNNs and effective for text classification.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 94,
+    "name": "class_image_densenet",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_medium",
+    "consequent": "Recommend_DenseNet",
+    "description": "DenseNet is parameter-efficient and accurate for medium image tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 95,
+    "name": "reg_tabular_hist_gradient_boosting",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_large",
+    "consequent": "Recommend_HistGradientBoostingRegressor",
+    "description": "Histogram-based boosting (like LightGBM) is much faster for large data than standard boosting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 96,
+    "name": "class_tabular_calibration",
+    "antecedent": "Task_classification and NoisyLabels_yes",
+    "consequent": "Recommend_CalibratedClassifierCV",
+    "description": "Use Probability Calibration if you need accurate probability estimates from noisy data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 97,
+    "name": "timeseries_xgboost",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_XGBoost_with_LagFeatures",
+    "description": "XGBoost performs excellently on time series if you manually create lag/window features.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 98,
+    "name": "anomaly_knn",
+    "antecedent": "Task_anomaly and DatasetSize_small",
+    "consequent": "Recommend_KNN_Anomaly",
+    "description": "Distance to kth nearest neighbor is a simple anomaly detection method for small data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 99,
+    "name": "cluster_bisecting_kmeans",
+    "antecedent": "Task_clustering and DatasetSize_medium",
+    "consequent": "Recommend_BisectingKMeans",
+    "description": "Bisecting KMeans is a hierarchical variant of KMeans that can be more stable.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 100,
+    "name": "reg_ard",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_ARDRegression",
+    "description": "ARD Regression is Bayesian regression that sparsifies weights (feature selection).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 101,
+    "name": "class_text_albert",
+    "antecedent": "Task_classification and FeatureType_text and ComputeBudget_medium",
+    "consequent": "Recommend_ALBERT",
+    "description": "ALBERT is a 'lite' BERT that reduces parameters while maintaining accuracy.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 102,
+    "name": "class_image_vgg",
+    "antecedent": "Task_classification and FeatureType_image and DatasetSize_small",
+    "consequent": "Recommend_VGG16_Transfer",
+    "description": "VGG16 is older/heavier but a very stable feature extractor for transfer learning.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 103,
+    "name": "class_tabular_voting",
+    "antecedent": "Task_classification and FeatureType_tabular and ComputeBudget_high",
+    "consequent": "Recommend_VotingClassifier",
+    "description": "Combine multiple models (Voting) to squeeze out extra accuracy if budget permits.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 104,
+    "name": "reg_tabular_voting",
+    "antecedent": "Task_regression and FeatureType_tabular and ComputeBudget_high",
+    "consequent": "Recommend_VotingRegressor",
+    "description": "Averaging predictions from multiple regressors reduces variance.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 105,
+    "name": "class_tabular_stacking",
+    "antecedent": "Task_classification and FeatureType_tabular and ComputeBudget_high",
+    "consequent": "Recommend_StackingClassifier",
+    "description": "Stacking uses a meta-model to learn how to combine base models.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 106,
+    "name": "cluster_agglomerative_ward",
+    "antecedent": "Task_clustering and DatasetSize_small",
+    "consequent": "Recommend_Agglomerative_WardLinkage",
+    "description": "Ward linkage minimizes variance within clusters, creating compact, spherical clusters.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 107,
+    "name": "anomaly_svm",
+    "antecedent": "Task_anomaly and DatasetSize_small",
+    "consequent": "Recommend_OneClassSVM",
+    "description": "One-Class SVM learns a boundary around normal data, good for small datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 108,
+    "name": "timeseries_var",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_small",
+    "consequent": "Recommend_VectorAutoRegression(VAR)",
+    "description": "VAR captures linear interdependencies among multiple time series.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 109,
+    "name": "text_xlnet",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large and ComputeBudget_high",
+    "consequent": "Recommend_XLNet",
+    "description": "XLNet overcomes BERT's limitations for long-context tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 110,
+    "name": "image_nasnet",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_high",
+    "consequent": "Recommend_NASNet",
+    "description": "Neural Architecture Search (NASNet) models are highly accurate but computationally heavy.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 111,
+    "name": "class_tabular_qda",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_high",
+    "consequent": "Recommend_QDA",
+    "description": "Quadratic Discriminant Analysis allows non-linear boundaries while remaining probabilistic.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 112,
+    "name": "reg_lars",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_LassoLars",
+    "description": "Least Angle Regression (LARS) is efficient for high-dimensional small datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 113,
+    "name": "reg_mlp",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_medium",
+    "consequent": "Recommend_MLPRegressor",
+    "description": "Standard Neural Networks (MLP) are good general purpose regressors for medium data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 114,
+    "name": "text_electra",
+    "antecedent": "Task_classification and FeatureType_text and ComputeBudget_medium",
+    "consequent": "Recommend_ELECTRA",
+    "description": "ELECTRA is more sample-efficient than BERT, training faster.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 115,
+    "name": "image_regnet",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_medium",
+    "consequent": "Recommend_RegNet",
+    "description": "RegNets are a family of models optimized for regulatory and speed.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 116,
+    "name": "cluster_fuzzy_c_means",
+    "antecedent": "Task_clustering and FeatureType_tabular",
+    "consequent": "Recommend_FuzzyCMeans",
+    "description": "Fuzzy C-Means allows data points to belong to multiple clusters (soft clustering).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 117,
+    "name": "timeseries_gru",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_GRU",
+    "description": "GRUs are simpler/faster than LSTMs and often perform just as well.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 118,
+    "name": "anomaly_copod",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_COPOD",
+    "description": "COPOD is a fast, parameter-free anomaly detection method based on copulas.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 119,
+    "name": "class_tabular_dummy",
+    "antecedent": "Task_classification and DatasetSize_tiny",
+    "consequent": "Recommend_DummyClassifier",
+    "description": "Always check a Dummy Classifier (baseline) first to ensure your model is learning.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 120,
+    "name": "reg_tabular_dummy",
+    "antecedent": "Task_regression and DatasetSize_tiny",
+    "consequent": "Recommend_DummyRegressor",
+    "description": "Always check a Dummy Regressor (mean prediction) to establish a baseline.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 121,
+    "name": "class_image_mnasnet",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_low",
+    "consequent": "Recommend_MnasNet",
+    "description": "MnasNet is optimized for mobile latency using architecture search.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 122,
+    "name": "text_t5",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large",
+    "consequent": "Recommend_T5_FineTuned",
+    "description": "T5 treats all text tasks as text-to-text generation, highly flexible.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 123,
+    "name": "class_tabular_lgbm_dart",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_large",
+    "consequent": "Recommend_LightGBM_DART",
+    "description": "DART (Dropouts meet Multiple Additive Regression Trees) reduces overfitting in LightGBM.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 124,
+    "name": "cluster_kmeans_elkan",
+    "antecedent": "Task_clustering and DatasetSize_medium",
+    "consequent": "Recommend_KMeans_Elkan",
+    "description": "Elkan's algorithm accelerates K-Means using triangle inequality.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 125,
+    "name": "anomaly_hbos",
+    "antecedent": "Task_anomaly and FeatureType_tabular and ComputeBudget_low",
+    "consequent": "Recommend_HBOS",
+    "description": "HBOS (Histogram-based Outlier Score) is extremely fast, O(n).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 126,
+    "name": "timeseries_transformer",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_large",
+    "consequent": "Recommend_TimeSeriesTransformer",
+    "description": "Transformers capture long-range dependencies better than RNNs in time series.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 127,
+    "name": "class_tabular_passive_aggressive",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_large",
+    "consequent": "Recommend_PassiveAggressiveClassifier",
+    "description": "Passive Aggressive classifiers are good for large-scale online learning.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 128,
+    "name": "reg_ransac",
+    "antecedent": "Task_regression and NoisyLabels_yes",
+    "consequent": "Recommend_RANSACRegressor",
+    "description": "RANSAC is robust to outliers in the data features or targets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 129,
+    "name": "image_xception",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_medium",
+    "consequent": "Recommend_Xception",
+    "description": "Xception improves on Inception with depthwise separable convolutions.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 130,
+    "name": "text_tfidf_randomforest",
+    "antecedent": "Task_classification and FeatureType_text and NoisyLabels_yes",
+    "consequent": "Recommend_RandomForest_on_TFIDF",
+    "description": "Random Forests on Bag-of-Words features handle noisy text labels robustly.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 131,
+    "name": "class_tabular_nu_svm",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_NuSVC",
+    "description": "NuSVC allows controlling the number of support vectors directly.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 132,
+    "name": "reg_sgd",
+    "antecedent": "Task_regression and DatasetSize_large",
+    "consequent": "Recommend_SGDRegressor",
+    "description": "SGD Regressor is necessary when data doesn't fit in RAM.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 133,
+    "name": "cluster_dbscan_kd",
+    "antecedent": "Task_clustering and DatasetSize_medium",
+    "consequent": "Recommend_DBSCAN_KDTree",
+    "description": "Using a KD-Tree speeds up DBSCAN neighborhood search.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 134,
+    "name": "anomaly_mcd",
+    "antecedent": "Task_anomaly and DatasetSize_small",
+    "consequent": "Recommend_MinimumCovarianceDeterminant",
+    "description": "MCD works well for outlier detection in Gaussian-distributed data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 135,
+    "name": "timeseries_tbats",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_small",
+    "consequent": "Recommend_TBATS",
+    "description": "TBATS handles complex seasonalities better than ARIMA.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 136,
+    "name": "class_image_resnext",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_high",
+    "consequent": "Recommend_ResNeXt",
+    "description": "ResNeXt introduces cardinality to ResNet, improving accuracy at cost of compute.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 137,
+    "name": "text_bigbird",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large",
+    "consequent": "Recommend_BigBird",
+    "description": "BigBird handles very long sequences (sparse attention) better than BERT.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 138,
+    "name": "reg_catboost",
+    "antecedent": "Task_regression and FeatureType_tabular",
+    "consequent": "Recommend_CatBoostRegressor",
+    "description": "CatBoost Regressor is often state-of-the-art with default parameters.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 139,
+    "name": "class_knn_approx",
+    "antecedent": "Task_classification and DatasetSize_large",
+    "consequent": "Recommend_ApproximateNearestNeighbors(ANN)",
+    "description": "For large scale KNN, use Approximate Nearest Neighbors (Annoy/Faiss).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 140,
+    "name": "cluster_hierarchical_complete",
+    "antecedent": "Task_clustering and DatasetSize_small",
+    "consequent": "Recommend_Agglomerative_CompleteLinkage",
+    "description": "Complete linkage avoids chaining effects in hierarchical clustering.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 141,
+    "name": "anomaly_vae",
+    "antecedent": "Task_anomaly and DatasetSize_large",
+    "consequent": "Recommend_VariationalAutoEncoder",
+    "description": "VAEs provide a probabilistic measure of anomaly likelihood.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 142,
+    "name": "timeseries_regression_reduction",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_TabularReduction(LaggedFeatures)",
+    "description": "Convert time series to tabular regression via sliding windows.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 143,
+    "name": "class_image_darknet",
+    "antecedent": "Task_classification and FeatureType_image",
+    "consequent": "Recommend_Darknet",
+    "description": "Darknet is the backbone for YOLO, fast and efficient.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 144,
+    "name": "text_doc2vec",
+    "antecedent": "Task_classification and FeatureType_text and ComputeBudget_low",
+    "consequent": "Recommend_Doc2Vec_with_LogReg",
+    "description": "Doc2Vec learns document embeddings unsupervised, usable with simple classifiers.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 145,
+    "name": "reg_gaussian_process",
+    "antecedent": "Task_regression and DatasetSize_tiny",
+    "consequent": "Recommend_GaussianProcessRegressor",
+    "description": "GPR works well for very small datasets where uncertainty estimation is needed.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 146,
+    "name": "class_tabular_nearest_centroid",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_tiny",
+    "consequent": "Recommend_NearestCentroid",
+    "description": "Nearest Centroid is simpler than KNN and faster, good for tiny prototypes.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 147,
+    "name": "cluster_birch",
+    "antecedent": "Task_clustering and DatasetSize_large",
+    "consequent": "Recommend_Birch",
+    "description": "BIRCH constructs a tree structure to cluster large datasets incrementally.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 148,
+    "name": "anomaly_loda",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_LODA",
+    "description": "LODA (Lightweight On-line Detector of Anomalies) is fast and ensemble-based.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 149,
+    "name": "timeseries_theta",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_ThetaMethod",
+    "description": "The Theta method is a robust benchmark for time series forecasting.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 150,
+    "name": "class_image_vit_small",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_medium",
+    "consequent": "Recommend_ViT_Small",
+    "description": "Small Vision Transformers are becoming competitive with ResNets on medium compute.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 151,
+    "name": "text_naive_bayes_multinomial",
+    "antecedent": "Task_classification and FeatureType_text",
+    "consequent": "Recommend_MultinomialNB",
+    "description": "Multinomial NB is the standard variant for word count vectors.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 152,
+    "name": "reg_orth_matching_pursuit",
+    "antecedent": "Task_regression and FeatureType_tabular",
+    "consequent": "Recommend_OrthogonalMatchingPursuit",
+    "description": "OMP approximates the solution to sparse linear regression problems.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 153,
+    "name": "class_tabular_bagging",
+    "antecedent": "Task_classification and FeatureType_tabular",
+    "consequent": "Recommend_BaggingClassifier",
+    "description": "Bagging reduces variance of any base estimator (like trees).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 154,
+    "name": "cluster_som",
+    "antecedent": "Task_clustering and NeedInterpretability_high",
+    "consequent": "Recommend_SelfOrganizingMap",
+    "description": "SOMs project high-dim data to 2D for clustering visualization.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 155,
+    "name": "anomaly_knn_distance",
+    "antecedent": "Task_anomaly",
+    "consequent": "Recommend_AvgKNN",
+    "description": "Average distance to K neighbors is a robust anomaly score.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 156,
+    "name": "timeseries_croston",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_Croston",
+    "description": "Croston's method is used for intermittent time series (many zeros).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 157,
+    "name": "class_image_alexnet",
+    "antecedent": "Task_classification and FeatureType_image and DatasetSize_small",
+    "consequent": "Recommend_AlexNet",
+    "description": "AlexNet is a simpler architecture than ResNet, good for smaller educational tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 158,
+    "name": "text_xlm_roberta",
+    "antecedent": "Task_classification and FeatureType_text",
+    "consequent": "Recommend_XLM_RoBERTa",
+    "description": "XLM-RoBERTa is ideal for multilingual text classification tasks.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 159,
+    "name": "reg_tweedie",
+    "antecedent": "Task_regression and FeatureType_tabular",
+    "consequent": "Recommend_TweedieRegressor",
+    "description": "Tweedie regression is useful for skewed targets (e.g., insurance claims).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 160,
+    "name": "class_tabular_complement_nb",
+    "antecedent": "Task_classification and FeatureType_tabular and NoisyLabels_yes",
+    "consequent": "Recommend_ComplementNB",
+    "description": "Complement Naive Bayes adapts well to imbalanced datasets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 161,
+    "name": "cluster_kmodes",
+    "antecedent": "Task_clustering and FeatureType_tabular",
+    "consequent": "Recommend_KModes",
+    "description": "K-Modes is the categorical equivalent of K-Means.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 162,
+    "name": "anomaly_iforest_extended",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_ExtendedIsolationForest",
+    "description": "Extended IF slices hyperplanes at random angles, detecting patterns standard IF misses.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 163,
+    "name": "timeseries_ensemble",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_ForecastingEnsemble",
+    "description": "Combining ARIMA, ETS, and Theta usually yields the best forecast.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 164,
+    "name": "class_image_clip",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_high",
+    "consequent": "Recommend_CLIP_ZeroShot",
+    "description": "CLIP can classify images based on natural language descriptions without training.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 165,
+    "name": "text_gpt_fewshot",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_tiny",
+    "consequent": "Recommend_GPT_FewShot",
+    "description": "Use GPT-3/4 with few-shot prompts for classification with minimal examples.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 166,
+    "name": "reg_poisson",
+    "antecedent": "Task_regression and FeatureType_tabular",
+    "consequent": "Recommend_PoissonRegressor",
+    "description": "Use Poisson Regression for predicting counts/events.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 167,
+    "name": "class_tabular_bernoulli_nb",
+    "antecedent": "Task_classification and FeatureType_tabular",
+    "consequent": "Recommend_BernoulliNB",
+    "description": "Bernoulli Naive Bayes is for binary/boolean features.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 168,
+    "name": "cluster_minibatch_kmeans",
+    "antecedent": "Task_clustering and DatasetSize_large",
+    "consequent": "Recommend_MiniBatchKMeans",
+    "description": "MiniBatch K-Means is faster but slightly less accurate than standard K-Means.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 169,
+    "name": "anomaly_deep_svdd",
+    "antecedent": "Task_anomaly and FeatureType_image",
+    "consequent": "Recommend_DeepSVDD",
+    "description": "Deep SVDD (Support Vector Data Description) learns a neural sphere for anomalies.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 170,
+    "name": "timeseries_wavenet",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_large",
+    "consequent": "Recommend_WaveNet",
+    "description": "WaveNet uses dilated convolutions for high-frequency time series generation.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 171,
+    "name": "class_image_squeezenet",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_low",
+    "consequent": "Recommend_SqueezeNet",
+    "description": "SqueezeNet achieves AlexNet-level accuracy with 50x fewer parameters.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 172,
+    "name": "text_longformer",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large",
+    "consequent": "Recommend_Longformer",
+    "description": "Longformer is optimized for long documents exceeding 512 tokens.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 173,
+    "name": "reg_gamma",
+    "antecedent": "Task_regression and FeatureType_tabular",
+    "consequent": "Recommend_GammaRegressor",
+    "description": "Gamma Regression handles positive, continuous, skewed data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 174,
+    "name": "class_tabular_rf_gini",
+    "antecedent": "Task_classification and FeatureType_tabular and NeedInterpretability_low",
+    "consequent": "Recommend_RandomForest_Gini",
+    "description": "Standard Random Forest using Gini impurity is a strong default.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 175,
+    "name": "cluster_spectral_coclustering",
+    "antecedent": "Task_clustering and FeatureType_tabular",
+    "consequent": "Recommend_SpectralCoclustering",
+    "description": "Co-clustering clusters both rows and columns simultaneously.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 176,
+    "name": "anomaly_feature_bagging",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_FeatureBagging",
+    "description": "Feature Bagging ensembles outlier detectors trained on feature subsets.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 177,
+    "name": "timeseries_mstl",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_MSTL",
+    "description": "MSTL handles Multiple Seasonal decomposition of Time series.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 178,
+    "name": "class_image_googlenet",
+    "antecedent": "Task_classification and FeatureType_image",
+    "consequent": "Recommend_GoogLeNet",
+    "description": "GoogLeNet uses inception modules for efficient multiscale feature extraction.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 179,
+    "name": "text_roberta_large",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large and ComputeBudget_high",
+    "consequent": "Recommend_RoBERTa_Large",
+    "description": "RoBERTa Large is often slightly better than BERT Large due to robust training.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 180,
+    "name": "reg_quantile",
+    "antecedent": "Task_regression and FeatureType_tabular",
+    "consequent": "Recommend_QuantileRegressor",
+    "description": "Quantile Regression predicts median or other quantiles, robust to outliers.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 181,
+    "name": "class_tabular_rf_entropy",
+    "antecedent": "Task_classification and FeatureType_tabular",
+    "consequent": "Recommend_RandomForest_Entropy",
+    "description": "Entropy criterion in RF can sometimes yield better splits than Gini.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 182,
+    "name": "cluster_kmeans_plusplus",
+    "antecedent": "Task_clustering",
+    "consequent": "Recommend_KMeans++",
+    "description": "Always use KMeans++ initialization to avoid bad local minima.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 183,
+    "name": "anomaly_cblof",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_CBLOF",
+    "description": "Cluster-Based Local Outlier Factor relies on clustering structure for anomalies.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 184,
+    "name": "timeseries_baseline",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_NaiveForecaster",
+    "description": "Always benchmark against a Naive Forecaster (last known value).",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 185,
+    "name": "class_image_efficientnet_lite",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_low",
+    "consequent": "Recommend_EfficientNet_Lite",
+    "description": "EfficientNet Lite is optimized for edge TPU and mobile CPUs.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 186,
+    "name": "text_reformer",
+    "antecedent": "Task_classification and FeatureType_text and DatasetSize_large",
+    "consequent": "Recommend_Reformer",
+    "description": "Reformer is an efficient transformer using locality-sensitive hashing.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 187,
+    "name": "reg_stacking",
+    "antecedent": "Task_regression and ComputeBudget_high",
+    "consequent": "Recommend_StackingRegressor",
+    "description": "Stack multiple regressors to minimize error bias.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 188,
+    "name": "class_tabular_svm_poly",
+    "antecedent": "Task_classification and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_SVM_Polynomial",
+    "description": "Polynomial Kernel SVM is powerful for small, complex feature interactions.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 189,
+    "name": "cluster_dbscan_balltree",
+    "antecedent": "Task_clustering",
+    "consequent": "Recommend_DBSCAN_BallTree",
+    "description": "BallTree is better than KDTree for high-dimensional metric spaces.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 190,
+    "name": "anomaly_sod",
+    "antecedent": "Task_anomaly and FeatureType_tabular",
+    "consequent": "Recommend_SOD",
+    "description": "Subspace Outlier Detection finds outliers in lower-dimensional projections.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 191,
+    "name": "timeseries_stl",
+    "antecedent": "Task_regression and FeatureType_time_series",
+    "consequent": "Recommend_STL_Decomposition",
+    "description": "STL separates Seasonality and Trend using Loess.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 192,
+    "name": "class_image_swin",
+    "antecedent": "Task_classification and FeatureType_image and ComputeBudget_high",
+    "consequent": "Recommend_SwinTransformer",
+    "description": "Swin Transformers use shifted windows to model hierarchical image features.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 193,
+    "name": "text_deberta_v3",
+    "antecedent": "Task_classification and FeatureType_text and ComputeBudget_high",
+    "consequent": "Recommend_DeBERTaV3",
+    "description": "DeBERTa V3 improves BERT using disentangled attention mechanisms.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 194,
+    "name": "reg_theilsen",
+    "antecedent": "Task_regression and FeatureType_tabular and DatasetSize_small",
+    "consequent": "Recommend_TheilSenRegressor",
+    "description": "Theil-Sen estimates slope via medians, extremely robust to outliers.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 195,
+    "name": "class_tabular_svm_sigmoid",
+    "antecedent": "Task_classification and FeatureType_tabular",
+    "consequent": "Recommend_SVM_Sigmoid",
+    "description": "Sigmoid Kernel SVM behaves similarly to a Neural Network tanh layer.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 196,
+    "name": "cluster_cure",
+    "antecedent": "Task_clustering and DatasetSize_large",
+    "consequent": "Recommend_CURE",
+    "description": "CURE clustering is robust to outliers and identifies non-spherical clusters.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 197,
+    "name": "anomaly_abod",
+    "antecedent": "Task_anomaly",
+    "consequent": "Recommend_ABOD",
+    "description": "Angle-Based Outlier Detection works well on high-dimensional data.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 198,
+    "name": "timeseries_hybrid",
+    "antecedent": "Task_regression and FeatureType_time_series and DatasetSize_medium",
+    "consequent": "Recommend_Hybrid_ES_RNN",
+    "description": "Hybrid models combine Exponential Smoothing with RNNs.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 199,
+    "name": "class_tabular_final_fallback",
+    "antecedent": "Task_classification",
+    "consequent": "Recommend_RandomForest_Default",
+    "description": "Universal Fallback: Random Forest is the safest bet for almost any classification.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 200,
+    "name": "reg_tabular_final_fallback",
+    "antecedent": "Task_regression",
+    "consequent": "Recommend_RandomForestRegressor_Default",
+    "description": "Universal Fallback: Random Forest Regressor handles non-linearities and interactions automatically.",
+    "created_at": "2025-11-23T10:00:00",
+    "author": "expert_system"
+  },
+  {
+    "id": 201,
+    "name": "rule_201_manual",
+    "antecedent": "Task_anomaly and FeatureType_tabular and DatasetSize_medium and ComputeBudget_medium",
+    "consequent": "Recommend_XGBoost",
+    "description": "XGBoost is a very good algorithm for anomaly detection when supervised labels are available.",
+    "created_at": "2025-11-25T08:20:21.845599",
+    "author": "web_admin"
+  }
+]
